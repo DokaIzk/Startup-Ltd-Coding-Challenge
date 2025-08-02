@@ -3,6 +3,10 @@ const connectDatabase = require('./config/database');
 const cloudinary = require('cloudinary');
 const { getCookie } = require('./controllers/productController');
 const PORT = process.env.PORT || 4000;
+const NameApiTest = require('./routes/YourNameApiTest'); 
+
+
+app.use('/api/isaacedokatest', NameApiTest); 
 
 // UncaughtException Error
 process.on('uncaughtException', (err) => {

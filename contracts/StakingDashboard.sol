@@ -13,8 +13,8 @@ contract StakingDashboard {
     StakedETH public sETHToken;
     DepositETH public dETHToken;
     
-    // Constructor - Perbaikan: menggunakan address payable untuk dETHToken
-    constructor(address payable _sETHToken, address payable _dETHToken) {
+    // Constructor - Reomoved payable modifier
+    constructor(address _sETHToken, address payable _dETHToken) {
         sETHToken = StakedETH(_sETHToken);
         dETHToken = DepositETH(_dETHToken);
     }

@@ -16,6 +16,9 @@ contract StakedETH is ERC20, Ownable, ReentrancyGuard {
     uint256 public totalStaked;
     uint256 public totalStakers;
     
+    // Added limits to prevent DoS
+    uint256 public constant MAX_STAKERS = 1000;
+
     // Staking info for each user
     struct StakeInfo {
         uint256 amount;
@@ -37,8 +40,8 @@ contract StakedETH is ERC20, Ownable, ReentrancyGuard {
     event Unstaked(address indexed user, uint256 amount);
     event LeaderboardUpdated(uint256 timestamp);
     
-    // Constructor - Perbaikan: menggunakan address payable
-    constructor(address payable _dETHToken) ERC20("Staked ETH Token", "sETH") Ownable(msg.sender) {
+    // Constructor - Removed payable modifier
+    constructor(address _dETHToken) ERC20("Staked ETH Token", "sETH") Ownable(msg.sender) {
         dETHToken = DepositETH(_dETHToken);
     }
     
